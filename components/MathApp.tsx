@@ -6,11 +6,9 @@ import {
   Problem as ProblemType,
   generateProblem,
   checkAnswer,
-  formatAnswer,
 } from "@/lib/problems";
 import Problem from "./Problem";
 import Keypad from "./Keypad";
-import Feedback from "./Feedback";
 import CategoryPicker from "./CategoryPicker";
 
 function getEnabled(cats: Record<Category, boolean>): Category[] {
@@ -130,12 +128,8 @@ export default function MathApp() {
       </div>
 
       {/* Problem area */}
-      <div className="flex-1 flex items-center justify-center relative px-4">
-        <Problem display={problem.display} userInput={input} />
-        <Feedback
-          state={feedback}
-          correctAnswer={formatAnswer(problem.answer)}
-        />
+      <div className="flex-1 flex items-center justify-center px-4">
+        <Problem display={problem.display} userInput={input} feedback={feedback} />
       </div>
 
       {/* Keypad */}
